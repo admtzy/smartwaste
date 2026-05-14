@@ -16,13 +16,11 @@ class _AddProductScreenState extends State<AddProductScreen> {
   bool isLoading = false;
 
   Future<void> saveProduct() async {
-    // Validasi Input Kosong
     if (name.text.isEmpty || price.text.isEmpty || description.text.isEmpty) {
       _showSnackBar("Semua field wajib diisi", Colors.orange);
       return;
     }
 
-    // Validasi Harga
     final doublePrice = double.tryParse(price.text);
     if (doublePrice == null) {
       _showSnackBar("Harga harus berupa angka", Colors.redAccent);
@@ -30,7 +28,6 @@ class _AddProductScreenState extends State<AddProductScreen> {
     }
 
     setState(() => isLoading = true);
-
     final product = ProductModel(
       name: name.text,
       price: doublePrice,
@@ -38,9 +35,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
     );
 
     final success = await ProductService.addProduct(product);
-
     setState(() => isLoading = false);
-
     if (success) {
       if (mounted) {
         _showSnackBar("Produk berhasil disimpan!", Colors.green);
@@ -67,7 +62,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50], // Background abu-abu muda yang bersih
+      backgroundColor: Colors.grey[50],
       appBar: AppBar(
         title: const Text("Tambah Produk Baru"),
         backgroundColor: Colors.green.shade700,
@@ -77,7 +72,6 @@ class _AddProductScreenState extends State<AddProductScreen> {
       ),
       body: Stack(
         children: [
-          // Background dekoratif hijau di bagian atas
           Container(
             height: 100,
             decoration: BoxDecoration(
@@ -93,7 +87,6 @@ class _AddProductScreenState extends State<AddProductScreen> {
             child: Column(
               children: [
                 const SizedBox(height: 20),
-                // Card Utama Form
                 Card(
                   elevation: 8,
                   shadowColor: Colors.black26,
@@ -130,7 +123,6 @@ class _AddProductScreenState extends State<AddProductScreen> {
                           maxLines: 4,
                         ),
                         const SizedBox(height: 30),
-                        // Tombol Simpan
                         SizedBox(
                           width: double.infinity,
                           height: 55,
@@ -174,7 +166,6 @@ class _AddProductScreenState extends State<AddProductScreen> {
     );
   }
 
-  // Widget pembantu untuk judul section
   Widget _buildSectionTitle(String title) {
     return Text(
       title,
@@ -186,7 +177,6 @@ class _AddProductScreenState extends State<AddProductScreen> {
     );
   }
 
-  // Widget pembantu untuk input field yang konsisten
   Widget _buildTextField({
     required TextEditingController controller,
     required String label,

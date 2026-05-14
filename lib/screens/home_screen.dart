@@ -152,16 +152,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                         ),
 
                                         const SizedBox(width: 14),
-
                                         Expanded(
                                           child: Column(
                                             crossAxisAlignment:
                                                 CrossAxisAlignment.start,
-
                                             children: [
                                               Text(
                                                 product.name,
-
                                                 style: const TextStyle(
                                                   fontSize: 20,
                                                   fontWeight: FontWeight.bold,
@@ -169,14 +166,11 @@ class _HomeScreenState extends State<HomeScreen> {
                                               ),
 
                                               const SizedBox(height: 6),
-
                                               Text(
                                                 product.description,
-
                                                 maxLines: 2,
                                                 overflow:
                                                     TextOverflow.ellipsis,
-
                                                 style: TextStyle(
                                                   fontSize: 15,
                                                   color: Colors.grey[700],
@@ -184,10 +178,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                               ),
 
                                               const SizedBox(height: 10),
-
                                               Text(
                                                 "Rp ${product.price}",
-
                                                 style: TextStyle(
                                                   fontSize: 16,
                                                   fontWeight: FontWeight.bold,
@@ -203,10 +195,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                           onPressed: () async {
                                             await ProductService
                                                 .deleteProduct(product.id!);
-
                                             loadProducts();
                                           },
-
                                           icon: const Icon(
                                             Icons.delete,
                                             color: Colors.red,
@@ -218,7 +208,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               );
                             },
-
                             childCount: products.length,
                           ),
                         ),

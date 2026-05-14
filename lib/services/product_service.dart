@@ -8,11 +8,6 @@ import '../models/product_model.dart';
 import '../storage/token_storage.dart';
 
 class ProductService {
-
-  // =========================
-  // GET PRODUCTS
-  // =========================
-
   static Future<List<ProductModel>>
   getProducts() async {
 
@@ -58,10 +53,6 @@ class ProductService {
 
     return [];
   }
-
-  // =========================
-  // ADD PRODUCT
-  // =========================
 
   static Future<bool> addProduct(
       ProductModel product) async {
@@ -109,10 +100,6 @@ class ProductService {
         response.statusCode == 201;
   }
 
-  // =========================
-  // DELETE PRODUCT
-  // =========================
-
   static Future<bool> deleteProduct(
       int id) async {
 
@@ -142,9 +129,6 @@ class ProductService {
 
     return response.statusCode == 200;
   }
-  // =========================
-// SUBMIT TUGAS
-// =========================
 
   static Future<bool> submitTugas({
 

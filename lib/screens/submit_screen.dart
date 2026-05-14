@@ -17,7 +17,6 @@ class _SubmitScreenState extends State<SubmitScreen> {
   bool isLoading = false;
 
   Future<void> submitTugas() async {
-    // Validasi
     if (name.text.isEmpty ||
         price.text.isEmpty ||
         description.text.isEmpty ||
@@ -34,7 +33,6 @@ class _SubmitScreenState extends State<SubmitScreen> {
 
     setState(() => isLoading = true);
 
-    // API Call
     final success = await ProductService.submitTugas(
       name: name.text,
       price: doublePrice,
@@ -80,7 +78,6 @@ class _SubmitScreenState extends State<SubmitScreen> {
       ),
       body: Stack(
         children: [
-          // Background Hijau di Atas
           Container(
             height: 100,
             decoration: BoxDecoration(
@@ -107,7 +104,7 @@ class _SubmitScreenState extends State<SubmitScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        _buildSectionTitle("Detail Tugas & Produk"),
+                        _buildSectionTitle("Detail Tugas Dan Produk"),
                         const SizedBox(height: 20),
                         
                         _buildTextField(
@@ -144,8 +141,6 @@ class _SubmitScreenState extends State<SubmitScreen> {
                         ),
                         
                         const SizedBox(height: 30),
-                        
-                        // Tombol Submit
                         SizedBox(
                           width: double.infinity,
                           height: 55,
